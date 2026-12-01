@@ -6,21 +6,35 @@
     "url": "https://github.com/certindex/certindex-mcp",
     "source": "github"
   },
-  "version": "0.3.0",
-  "websiteUrl": "https://ctindex.io?ref=mcp-registry",
+  "version": "0.3.1",
+  "websiteUrl": "https://www.ctindex.io/mcp?utm_source=dir:mcp-registry&utm_medium=install",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "certindex-mcp",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "CERTINDEX_API_KEY",
-          "description": "CertIndex API key (free tier at https://ctindex.io)",
+          "description": "CertIndex API key (free tier at https://www.ctindex.io/app?utm_source=dir:mcp-registry&utm_medium=install)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ctindex.io/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "CertIndex API key (free tier at https://www.ctindex.io/app?utm_source=dir:mcp-registry&utm_medium=remote)",
           "isRequired": true,
           "isSecret": true
         }

@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.1 (unreleased)
+
+- Add one-click install badges (VS Code, Cursor) and a hosted MCP setup
+  table (Claude Code, VS Code, Cursor, other Streamable HTTP clients) to the
+  README. Every ctindex.io link carries `utm_source` for signup attribution.
+- Add `remotes` (Streamable HTTP, `X-API-Key` header) to `server.json` so
+  registry consumers can connect to the hosted server without a local install.
+- Point `websiteUrl` at the MCP landing page with registry attribution.
+- No tool, argument or dependency changes from 0.3.0.
+
+## 0.3.0 (2026-11)
 
 - Replace the README's unsourced corpus-size and growth figures with scoped
   coverage wording (historical backfill in progress; results may be
