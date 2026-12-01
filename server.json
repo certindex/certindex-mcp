@@ -20,7 +20,7 @@
       "environmentVariables": [
         {
           "name": "CERTINDEX_API_KEY",
-          "description": "CertIndex API key (free tier at https://www.ctindex.io/app?utm_source=dir:mcp-registry&utm_medium=install)",
+          "description": "CertIndex API key (free tier at https://www.ctindex.io/app/signup?utm_source=dir:mcp-registry&utm_medium=install)",
           "isRequired": true,
           "isSecret": true
         }
@@ -34,7 +34,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "CertIndex API key (free tier at https://www.ctindex.io/app?utm_source=dir:mcp-registry&utm_medium=remote)",
+          "description": "CertIndex API key (free tier at https://www.ctindex.io/app/signup?utm_source=dir:mcp-registry&utm_medium=remote)",
           "isRequired": true,
           "isSecret": true
         }

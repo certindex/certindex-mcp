@@ -13,7 +13,7 @@
 
 CertIndex runs a hosted MCP server at `https://api.ctindex.io/mcp`
 (Streamable HTTP). Get a free API key at
-[ctindex.io](https://www.ctindex.io/app?utm_source=github-readme&utm_medium=badge&utm_campaign=hosted-mcp),
+[ctindex.io](https://www.ctindex.io/app/signup?utm_source=github-readme&utm_medium=badge&utm_campaign=hosted-mcp),
 then connect from your client:
 
 | Client | Setup |
