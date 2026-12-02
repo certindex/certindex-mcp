@@ -6,6 +6,31 @@
 [![PyPI](https://img.shields.io/pypi/v/certindex-mcp.svg)](https://pypi.org/project/certindex-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_CertIndex_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Fby-name%2Fio.github.certindex%2Fcertindex-mcp)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=certindex&config=eyJ1cmwiOiJodHRwczovL2FwaS5jdGluZGV4LmlvL21jcCJ9)
+
+## Hosted MCP (no install)
+
+CertIndex runs a hosted MCP server at `https://api.ctindex.io/mcp`
+(Streamable HTTP). Sign in with OAuth from any client that supports it, or
+send an `X-API-Key` header. Get a free key at
+[ctindex.io](https://www.ctindex.io/app/keys?utm_source=github-readme&utm_medium=badge&utm_campaign=hosted-mcp).
+
+| Client | Setup |
+|---|---|
+| Claude (claude.ai, Desktop) | Add a custom connector with the URL `https://api.ctindex.io/mcp` and sign in. [Claude setup](https://www.ctindex.io/docs/mcp?utm_source=github-readme&utm_medium=badge&utm_campaign=claude#claude) |
+| ChatGPT | Plugins → Add custom MCP server, URL `https://api.ctindex.io/mcp`, OAuth. [ChatGPT setup](https://www.ctindex.io/docs/mcp?utm_source=github-readme&utm_medium=badge&utm_campaign=chatgpt#chatgpt) |
+| Claude Code | `claude mcp add --transport http certindex https://api.ctindex.io/mcp`, then `/mcp` to sign in. Headless: add `--header "X-API-Key: $CERTINDEX_API_KEY"`. |
+| VS Code | Click the VS Code badge above, or see [VS Code setup](https://www.ctindex.io/docs/mcp?utm_source=github-readme&utm_medium=badge&utm_campaign=vscode#vs-code) |
+| Cursor | Click the Cursor badge above (OAuth sign-in on first use), or see [Cursor setup](https://www.ctindex.io/docs/mcp?utm_source=github-readme&utm_medium=badge&utm_campaign=cursor#cursor) |
+| Other clients | Point any Streamable HTTP MCP client at `https://api.ctindex.io/mcp`. [Full guide](https://www.ctindex.io/docs/mcp?utm_source=github-readme&utm_medium=badge&utm_campaign=other#other-clients) |
+
+Coverage scope: results come from CertIndex's own CT log ingestion. The
+default inventory is active (currently valid) certificates. All-history
+results are a lower bound unless a domain has a completed deep-historical
+backfill (`coverage.enumeration_scope=full`), so treat a missing name as not
+observed rather than never issued.
+
 An [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server
 that exposes [CertIndex](https://ctindex.io)'s Certificate
 Transparency search tools to any MCP-compatible client (Claude
@@ -38,7 +63,7 @@ call to the hosted CertIndex REST API over HTTPS. Two consequences:
 
 ## Install
 
-Version 0.3.0 uses MCP Python SDK 2.x (`mcp>=2,<3`) and Python 3.11+.
+Version 0.3.x uses MCP Python SDK 2.x (`mcp>=2,<3`) and Python 3.11+.
 The console command, environment variables and ten tool names are unchanged.
 For applications that must retain SDK 1.x, use `certindex-mcp==0.2.1`.
 
