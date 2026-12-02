@@ -2,12 +2,17 @@
 
 ## 0.3.1 (unreleased)
 
-- Add one-click install badges (VS Code, Cursor) and a hosted MCP setup
-  table (Claude Code, VS Code, Cursor, other Streamable HTTP clients) to the
-  README. Every ctindex.io link carries `utm_source` for signup attribution.
-- Add `remotes` (Streamable HTTP, `X-API-Key` header) to `server.json` so
-  registry consumers can connect to the hosted server without a local install.
-- Point `websiteUrl` at the MCP landing page with registry attribution.
+- Add one-click install badges (VS Code via the MCP Registry, Cursor with
+  the remote URL) and a hosted MCP setup table (Claude, ChatGPT, Claude
+  Code, VS Code, Cursor, other Streamable HTTP clients) to the README. Every
+  ctindex.io link carries `utm_source` for signup attribution.
+- `server.json`: keep the 0.3.0 registry title, icon and
+  `CERTINDEX_BASE_URL` entry and move to the `2025-12-11` schema. The
+  Streamable HTTP remote now treats `X-API-Key` as optional, because the
+  hosted server supports OAuth 2.1 sign-in (RFC 9728 discovery, PKCE S256,
+  Client ID Metadata Documents or dynamic registration). The OAuth discovery
+  endpoints are listed under publisher-provided `_meta`.
+- Point `websiteUrl` at the `/docs/mcp` setup guide with registry attribution.
 - No tool, argument or dependency changes from 0.3.0.
 
 ## 0.3.0 (2026-11)

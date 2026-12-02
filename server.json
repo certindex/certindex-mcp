@@ -1,13 +1,21 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.certindex/certindex-mcp",
   "description": "Certificate Transparency search for AI agents: certs, subdomains, issuance history, expiry.",
+  "title": "CertIndex MCP",
   "repository": {
     "url": "https://github.com/certindex/certindex-mcp",
     "source": "github"
   },
   "version": "0.3.1",
-  "websiteUrl": "https://www.ctindex.io/mcp?utm_source=dir:mcp-registry&utm_medium=install",
+  "websiteUrl": "https://www.ctindex.io/docs/mcp?utm_source=dir:mcp-registry&utm_medium=install",
+  "icons": [
+    {
+      "src": "https://www.ctindex.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "packages": [
     {
       "registryType": "pypi",
@@ -20,9 +28,14 @@
       "environmentVariables": [
         {
           "name": "CERTINDEX_API_KEY",
-          "description": "CertIndex API key (free tier at https://www.ctindex.io/app/signup?utm_source=dir:mcp-registry&utm_medium=install)",
+          "description": "CertIndex API key. Free tier: https://www.ctindex.io/app/keys?utm_source=dir:mcp-registry&utm_medium=install",
           "isRequired": true,
           "isSecret": true
+        },
+        {
+          "name": "CERTINDEX_BASE_URL",
+          "description": "CertIndex API base URL. Override only for staging or self-hosted deployments.",
+          "default": "https://api.ctindex.io"
         }
       ]
     }
@@ -34,11 +47,28 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "CertIndex API key (free tier at https://www.ctindex.io/app/signup?utm_source=dir:mcp-registry&utm_medium=remote)",
-          "isRequired": true,
+          "description": "Optional. Omit to sign in with OAuth 2.1 (discovered from the 401 challenge). Free key: https://www.ctindex.io/app/keys?utm_source=dir:mcp-registry&utm_medium=remote",
+          "isRequired": false,
           "isSecret": true
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "auth": {
+        "methods": ["oauth2", "api-key-header"],
+        "oauth2": {
+          "protectedResourceMetadata": "https://api.ctindex.io/.well-known/oauth-protected-resource",
+          "authorizationServer": "https://api.ctindex.io",
+          "authorizationServerMetadata": "https://api.ctindex.io/.well-known/oauth-authorization-server",
+          "resource": "https://api.ctindex.io/mcp",
+          "scopes": ["mcp:tools"],
+          "pkce": "S256",
+          "clientRegistration": ["client-id-metadata-document", "dynamic-client-registration"]
+        },
+        "apiKeyHeader": "X-API-Key"
+      }
+    }
+  }
 }
