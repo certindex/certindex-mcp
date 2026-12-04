@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.3.2 (2026-12-04)
+
+- Remove the `submit_global_sweep` and `get_sweep_results` tools. Every
+  selector they accepted (domain-less `cn`, `issuer`, `san_contains`) has been
+  refused upstream since the global substring indexes were dropped, so they
+  could not return results. The REST routes they wrapped, `POST /v1/sweeps`
+  and `GET /v1/sweeps/{job_id}`, now return HTTP 410 with
+  `error: "sweeps_removed"`. Use `search_certificates` with `domain=` for
+  scoped queries and keyword watchlists for brand monitoring.
+- The package now exposes eight tools, matching the hosted CertIndex MCP
+  server. No argument, configuration or dependency changes to the remaining
+  tools.
+
+## 0.3.1 (2026-12-02)
 
 - Add one-click install badges (VS Code via the MCP Registry, Cursor with
   the remote URL) and a hosted MCP setup table (Claude, ChatGPT, Claude

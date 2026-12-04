@@ -21,17 +21,15 @@ def _client(monkeypatch) -> CertIndexClient:
 
 @pytest.mark.asyncio
 @respx.mock
-async def test_post_v1_drops_none_and_hits_sweeps(monkeypatch):
+async def test_post_v1_drops_none(monkeypatch):
     c = _client(monkeypatch)
-    route = respx.post(f"{BASE}/v1/sweeps").mock(
-        return_value=httpx.Response(
-            202, json={"sweep_id": "abc", "status": "queued"}
-        )
+    route = respx.post(f"{BASE}/v1/example").mock(
+        return_value=httpx.Response(202, json={"id": "abc", "status": "queued"})
     )
     out = await c.post_v1(
-        "/sweeps", body={"cn": "acme", "issuer": None, "is_precert": True}
+        "/example", body={"cn": "acme", "issuer": None, "is_precert": True}
     )
-    assert out["sweep_id"] == "abc"
+    assert out["id"] == "abc"
     import json
 
     sent = json.loads(route.calls.last.request.content)
@@ -41,12 +39,12 @@ async def test_post_v1_drops_none_and_hits_sweeps(monkeypatch):
 
 @pytest.mark.asyncio
 @respx.mock
-async def test_get_v1_sweep_results_params(monkeypatch):
+async def test_get_v1_params(monkeypatch):
     c = _client(monkeypatch)
-    route = respx.get(f"{BASE}/v1/sweeps/abc").mock(
+    route = respx.get(f"{BASE}/v1/example/abc").mock(
         return_value=httpx.Response(200, json={"status": "done", "results": []})
     )
-    out = await c.get_v1("/sweeps/abc", params={"page": 2, "limit": 100})
+    out = await c.get_v1("/example/abc", params={"page": 2, "limit": 100})
     assert out["status"] == "done"
     assert route.calls.last.request.url.params["page"] == "2"
 
@@ -55,18 +53,18 @@ async def test_get_v1_sweep_results_params(monkeypatch):
 @respx.mock
 async def test_post_v1_structured_error_passthrough(monkeypatch):
     c = _client(monkeypatch)
-    respx.post(f"{BASE}/v1/sweeps").mock(
+    respx.post(f"{BASE}/v1/example").mock(
         return_value=httpx.Response(
             403,
             json={
                 "detail": {
                     "error": "tier_not_entitled",
-                    "message": "global sweeps require a paid plan",
+                    "message": "this route requires a paid plan",
                 }
             },
         )
     )
-    out = await c.post_v1("/sweeps", body={"cn": "acme"})
+    out = await c.post_v1("/example", body={"cn": "acme"})
     assert out["error"] == "tier_not_entitled"
     assert out["status"] == 403
 
@@ -89,8 +87,9 @@ async def test_usage_and_backfill_ride_mcp_api(monkeypatch):
     assert bf.calls.last.request.url.params["domain"] == "example.com"
 
 
-async def test_server_registers_ten_tools(monkeypatch):
-    """The MCP server must expose exactly the ten hosted tools."""
+async def test_server_registers_eight_tools(monkeypatch):
+    """The MCP server must expose exactly the eight hosted tools (0.3.2
+    removed submit_global_sweep / get_sweep_results, GH #2118)."""
     from certindex_mcp.server import _build_server
 
     c = _client(monkeypatch)
@@ -105,8 +104,6 @@ async def test_server_registers_ten_tools(monkeypatch):
             "get_subdomains",
             "get_latest_cert",
             "get_expiring_certs",
-            "submit_global_sweep",
-            "get_sweep_results",
             "get_usage",
             "get_historical_backfill_status",
         ]
