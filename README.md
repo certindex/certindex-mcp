@@ -64,7 +64,8 @@ call to the hosted CertIndex REST API over HTTPS. Two consequences:
 ## Install
 
 Version 0.3.x uses MCP Python SDK 2.x (`mcp>=2,<3`) and Python 3.11+.
-The console command, environment variables and ten tool names are unchanged.
+The console command and environment variables are unchanged. 0.3.2 removes
+the two async sweep tools, leaving eight (see the [changelog](CHANGELOG.md)).
 For applications that must retain SDK 1.x, use `certindex-mcp==0.2.1`.
 
 ```bash
@@ -102,11 +103,11 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`
 }
 ```
 
-Restart Claude Desktop. The ten CertIndex tools appear in the tool tray.
+Restart Claude Desktop. The eight CertIndex tools appear in the tool tray.
 
 ## Tools
 
-Ten tools, matching the hosted CertIndex MCP server 1:1:
+Eight tools, matching the hosted CertIndex MCP server 1:1:
 
 | Tool | What it does | Notable parameters |
 | --- | --- | --- |
@@ -116,8 +117,6 @@ Ten tools, matching the hosted CertIndex MCP server 1:1:
 | `get_subdomains` | Enumerate unique subdomains seen in CT. | Offset (`page`/`limit`) **or** keyset cursor mode — pass `cursor=""` to start, then feed back each response's `next_cursor` |
 | `get_latest_cert` | Most recent currently-valid cert for a domain. | `include_enrichment`, `include_signals`, `include_precerts` (let precertificates compete for "latest") |
 | `get_expiring_certs` | Certs for a domain expiring within `days` days. | `days` |
-| `submit_global_sweep` | Submit an async, domain-less CN/SAN substring sweep of the entire index (`POST /v1/sweeps`). | `cn`/`san_contains` (3+ chars, at least one required), `issuer`, `is_wildcard`, `is_precert`, `expired`, `first_seen_*`/`not_after_*` date bounds, `strict_attribution`, `resume_token` (continuation past the result cap) |
-| `get_sweep_results` | Poll a sweep job and paginate its results when done (`GET /v1/sweeps/{id}`). | `sweep_id`, `page`/`limit` (up to 1,000) |
 | `get_usage` | Caller's tier, current usage, remaining quota, and entitlements. | — |
 | `get_historical_backfill_status` | Check / start the paid deep-history backfill for a domain. | `domain` |
 

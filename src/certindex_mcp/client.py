@@ -106,8 +106,9 @@ class CertIndexClient:
     async def get_v1(self, path: str, params: dict | None = None) -> dict[str, Any]:
         """GET ``{base}/v1{path}`` — same error semantics as :meth:`get`.
 
-        Used by the tools whose canonical REST surface lives under
-        ``/v1`` rather than the ``/mcp-api`` tool mirror (async sweeps).
+        For REST routes that live under ``/v1`` rather than the
+        ``/mcp-api`` tool mirror. No 0.3.2 tool uses it; kept for API
+        compatibility.
         """
         clean = {k: v for k, v in (params or {}).items() if v is not None}
         async with self._client() as client:

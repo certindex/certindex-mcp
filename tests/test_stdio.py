@@ -25,8 +25,6 @@ TOOLS = {
     "get_subdomains",
     "get_latest_cert",
     "get_expiring_certs",
-    "submit_global_sweep",
-    "get_sweep_results",
     "get_usage",
     "get_historical_backfill_status",
 }
@@ -153,7 +151,7 @@ def tool_json(result):
 async def test_installed_console_script_stdio(upstream):
     async with stdio_client(upstream) as (rpc, _initialized):
         listing = await rpc("tools/list")
-        assert len(listing["tools"]) == 10
+        assert len(listing["tools"]) == 8
         assert {tool["name"] for tool in listing["tools"]} == TOOLS
         assert all(tool["inputSchema"]["type"] == "object" for tool in listing["tools"])
 
@@ -213,14 +211,6 @@ CALLS = [
     (
         "get_expiring_certs", {"domain": "example.com", "days": 14},
         "GET", "/mcp-api/get_expiring_certs/example.com", {"days": ["14"]}, None,
-    ),
-    (
-        "submit_global_sweep", {"cn": "example", "is_precert": False},
-        "POST", "/v1/sweeps", {}, {"cn": "example", "is_precert": False},
-    ),
-    (
-        "get_sweep_results", {"sweep_id": "test-sweep", "page": 2, "limit": 250},
-        "GET", "/v1/sweeps/test-sweep", {"page": ["2"], "limit": ["250"]}, None,
     ),
     ("get_usage", {}, "GET", "/mcp-api/usage", {}, None),
     (
