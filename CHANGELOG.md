@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3 (2026-12-08)
+
+- Reword the `get_historical_backfill_status` tool description: the paid
+  add-on is a historical (expired-certificate) backfill whose coverage is
+  limited to the CT logs CertIndex has ingested and is reported as
+  complete, partial, in-progress, or lower-bound. This matches the hosted
+  CertIndex MCP server. No tool, argument, configuration or dependency
+  changes.
+
 ## 0.3.2 (2026-12-04)
 
 - Remove the `submit_global_sweep` and `get_sweep_results` tools. Every

@@ -7,7 +7,7 @@
     "url": "https://github.com/certindex/certindex-mcp",
     "source": "github"
   },
-  "version": "0.3.2",
+  "version": "0.3.3",
   "websiteUrl": "https://www.ctindex.io/docs/mcp?utm_source=dir:mcp-registry&utm_medium=install",
   "icons": [
     {
@@ -21,7 +21,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "certindex-mcp",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "transport": {
         "type": "stdio"
       },

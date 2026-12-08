@@ -231,8 +231,10 @@ def _build_server(client: CertIndexClient):
         deep-historical certificate backfill for a domain.
 
         Active-cert lookups are always free and instant via the other
-        tools; this covers the SEPARATE paid per-domain add-on that walks
-        the full CT history. An un-entitled caller gets ``entitled:
+        tools; this covers the SEPARATE paid per-domain add-on for
+        historical (expired-certificate) backfill. Coverage is limited to
+        the CT logs CertIndex has ingested and is reported as complete,
+        partial, in-progress, or lower-bound. An un-entitled caller gets ``entitled:
         false`` and a hint; an entitled caller starts/resumes the deep
         walk and receives a wall-clock estimate plus live progress."""
         try:
