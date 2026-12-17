@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.4 (unreleased)
+
+- Add an optional `cursor` argument to `search_certificates` and
+  `get_domain_certificates` (keyset paging; omit it for the first page, then
+  pass each response's `next_cursor`). Calls without `cursor` send the same
+  request as 0.3.3.
+- Add the passive-data note to the lookup tools and the `logged_at` note to
+  the tools that return certificate rows, matching the hosted CertIndex MCP
+  server.
+- `get_expiring_certs`: new description (valid-only, soonest first, `days`
+  1-365 with out-of-range values clamped and flagged with `days_clamped`,
+  empty result is not proof of no expiring certificates); new optional
+  `is_precert`, `collapse_precert_twins` and `wait_for_backfill` arguments,
+  sent only when set.
+- Add tool annotations (title, read-only, idempotent, destructive, open-world
+  hints) to all eight tools, and a description to every parameter.
+- Add "use this when / use X instead" guidance to `search_certificates`,
+  `get_domain_certificates`, `get_latest_cert` and `get_expiring_certs`.
+- `get_historical_backfill_status` is described as status only: it returns no
+  certificates.
+- `get_subdomains`: document `*` as the cursor start token.
+- README: remove a database vendor name, add a Glama score badge section and
+  refresh the tool table.
+- Not yet published: do not release before the hosted empty-list fix is served.
+
 ## 0.3.3 (2026-12-08)
 
 - Reword the `get_historical_backfill_status` tool description: the paid

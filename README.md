@@ -52,7 +52,7 @@ like:
 
 The CertIndex monorepo bundles an MCP server (mounted at
 `https://api.ctindex.io/mcp`) that talks directly to the production
-Postgres index. This standalone package is a thin **client-side**
+index. This standalone package is a thin **client-side**
 shim: it speaks MCP to your editor / agent and forwards every tool
 call to the hosted CertIndex REST API over HTTPS. Two consequences:
 
@@ -111,14 +111,21 @@ Eight tools, matching the hosted CertIndex MCP server 1:1:
 
 | Tool | What it does | Notable parameters |
 | --- | --- | --- |
-| `search_certificates` | Search the CT index by domain, CN, issuer, SAN, validity, or wildcard status. | `domain`, `cn`, `issuer`, `san`, `expired`, `is_wildcard`, `page`/`limit` |
+| `search_certificates` | Search the CT index by domain, CN, issuer, SAN, validity, or wildcard status. | `domain`, `cn`, `issuer`, `san`, `expired`, `is_wildcard`, `page`/`limit`, `cursor` |
 | `get_certificate` | Fetch a single cert by SHA-256 fingerprint. | `sha256`, `include_enrichment` |
-| `get_domain_certificates` | Indexed certs for an exact domain. | `valid_only`, `include_enrichment`, `include_signals` (paid plans), `page`/`limit` |
-| `get_subdomains` | Enumerate unique subdomains seen in CT. | Offset (`page`/`limit`) **or** keyset cursor mode — pass `cursor=""` to start, then feed back each response's `next_cursor` |
+| `get_domain_certificates` | Indexed certs for an exact domain. | `valid_only`, `include_enrichment`, `include_signals` (paid plans), `page`/`limit`, `cursor` |
+| `get_subdomains` | Enumerate unique subdomains seen in CT. | Offset (`page`/`limit`) **or** keyset cursor mode — pass `cursor="*"` to start, then feed back each response's `next_cursor` |
 | `get_latest_cert` | Most recent currently-valid cert for a domain. | `include_enrichment`, `include_signals`, `include_precerts` (let precertificates compete for "latest") |
-| `get_expiring_certs` | Certs for a domain expiring within `days` days. | `days` |
+| `get_expiring_certs` | Still-valid certs for a domain expiring within `days` days, soonest first. | `days` (1-365, default 30), `is_precert`, `collapse_precert_twins`, `wait_for_backfill` |
 | `get_usage` | Caller's tier, current usage, remaining quota, and entitlements. | — |
 | `get_historical_backfill_status` | Check / start the paid deep-history backfill for a domain. | `domain` |
+
+## Glama score
+
+[![certindex/certindex-mcp MCP server](https://glama.ai/mcp/servers/certindex/certindex-mcp/badges/score.svg)](https://glama.ai/mcp/servers/certindex/certindex-mcp)
+
+The badge links to the [Glama listing](https://glama.ai/mcp/servers/certindex/certindex-mcp),
+which scores the tool definitions from a live `tools/list` exchange.
 
 ## Quickstart — MCP Inspector
 
