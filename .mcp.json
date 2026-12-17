@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "certindex": { "url": "https://api.ctindex.io/mcp" }
+  }
+}
