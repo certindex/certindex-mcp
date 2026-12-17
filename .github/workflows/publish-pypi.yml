@@ -1,0 +1,88 @@
+name: Publish to PyPI
+
+# Runs when a release tag (v*) is pushed. Uses PyPI trusted publishing (OIDC),
+# so no PyPI token is stored in GitHub. One-time setup on PyPI:
+#   certindex-mcp > Settings > Publishing > Add a trusted publisher (GitHub):
+#   owner certindex, repository certindex-mcp, workflow publish-pypi.yml,
+#   environment pypi.
+# After this succeeds, run "Publish to MCP Registry" (publish-registry.yml).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish (e.g. v0.3.4)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Tag must match pyproject version and be on main
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          v="$(python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          test "$TAG" = "v$v" || { echo "tag $TAG does not match pyproject version $v"; exit 1; }
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor HEAD origin/main || { echo "tagged commit is not on main"; exit 1; }
+          sv="$(python -c 'import json;print(json.load(open("server.json"))["version"])')"
+          test "$sv" = "$v" || { echo "server.json version $sv does not match $v"; exit 1; }
+          if curl --silent --fail --output /dev/null "https://pypi.org/pypi/certindex-mcp/$v/json"; then
+            echo "certindex-mcp $v is already on PyPI"; exit 1
+          fi
+      - name: Lint and test
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          ruff check .
+          pytest -v
+      - name: Build distributions
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*
+      - name: Test clean wheel installation over stdio
+        run: |
+          python -m venv /tmp/certindex-wheel
+          /tmp/certindex-wheel/bin/pip install dist/*.whl pytest pytest-asyncio
+          /tmp/certindex-wheel/bin/python -m pytest -v tests/test_stdio.py tests/test_release_metadata.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/certindex-mcp/
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
